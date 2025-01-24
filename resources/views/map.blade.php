@@ -24,23 +24,31 @@
     </div>
 
     <!-- Modal for User Details -->
-    <div id="userModal" tabindex="-1" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
-        <div class="relative w-full max-w-md max-h-full">
-            <div class="relative bg-white rounded-lg shadow dark:bg-gray-800">
+    <div id="userModal" tabindex="-1" aria-hidden="true"
+        class="fixed inset-0 z-50 flex hidden h-[calc(100%-1rem)] max-h-full items-center justify-center overflow-y-auto overflow-x-hidden p-4 md:inset-0">
+        <div class="relative max-h-full w-full max-w-3xl"> <!-- Set max width to 3xl for a bigger modal -->
+            <div class="relative rounded-lg bg-white shadow dark:bg-gray-800">
                 <!-- Modal Header -->
-                <div class="flex items-start justify-between p-4 border-b rounded-t dark:border-gray-700">
-                    <h3 id="modalUserName" class="text-xl font-semibold text-gray-900 dark:text-white"></h3>
-                    <button type="button" id="closeModal" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
-                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                <div class="flex items-start justify-between rounded-t border-b p-4 dark:border-gray-700">
+                    <h3 id="modalUserName" class="text-2xl font-semibold text-gray-900 dark:text-white"></h3>
+                    <button type="button" id="closeModal"
+                        class="ml-auto inline-flex items-center rounded-lg bg-transparent p-1.5 text-sm text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white">
+                        <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                         <span class="sr-only">Close modal</span>
                     </button>
                 </div>
                 <!-- Modal Body -->
-                <div class="p-6 space-y-4">
-                    <p id="modalUserDetails" class="text-sm text-gray-700 dark:text-gray-400"></p>
-                    <button id="contactButton" class="w-full px-4 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-lg dark:bg-blue-500 dark:hover:bg-blue-600">
+                <div class="space-y-4 p-6">
+                    <p id="modalUserDetails" class="text-sm text-gray-700 dark:text-gray-400">
+                        <!-- Dynamically populated user details -->
+                    </p>
+
+                    <button id="contactButton"
+                        class="w-full rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600">
                         Contact
                     </button>
                 </div>
@@ -49,15 +57,21 @@
     </div>
 
     <!-- Drawer for User Contact -->
-    <div id="userDrawer" tabindex="-1" aria-labelledby="drawer-label" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto bg-white w-96 dark:bg-gray-800 hidden">
-        <h5 id="drawer-label" class="inline-flex items-center mb-4 text-base font-semibold text-gray-500 dark:text-gray-400">
-            <svg class="w-4 h-4 mr-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 1 1 1 1v4h1a1 1 0 1 1 0 2Z"/>
+    <div id="userDrawer" tabindex="-1" aria-labelledby="drawer-label"
+        class="fixed left-0 top-0 z-40 hidden h-screen w-96 overflow-y-auto bg-white p-4 dark:bg-gray-800">
+        <h5 id="drawer-label"
+            class="mb-4 inline-flex items-center text-base font-semibold text-gray-500 dark:text-gray-400">
+            <svg class="mr-2.5 h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 1 1 1 1v4h1a1 1 0 1 1 0 2Z" />
             </svg>
             Contact User
         </h5>
-        <button type="button" id="closeDrawer" class="absolute top-2.5 right-2.5 p-1.5 text-gray-400 bg-transparent rounded-lg hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white">
-            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <button type="button" id="closeDrawer"
+            class="absolute right-2.5 top-2.5 rounded-lg bg-transparent p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white">
+            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
             <span class="sr-only">Close drawer</span>
@@ -81,7 +95,10 @@
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        const loggedInUsers = @json($loggedInUsers);
+        const loggedInUsers = @json(
+            $loggedInUsers->map(function ($user) {
+                return array_merge($user->toArray(), ['service_provider' => $user->serviceProvider]);
+            }));
 
         const userModal = document.getElementById('userModal');
         const userDrawer = document.getElementById('userDrawer');
@@ -112,14 +129,37 @@
 
         // Show modal
         const showModal = (user) => {
-            document.getElementById('modalUserName').textContent = user.name;
+            // Check if service_provider data exists
+            if (!user.service_provider) {
+                console.error('Service provider details are missing for this user.');
+                return;
+            }
+
+            const provider = user.service_provider;
+
+            // Populate the modal header with the service provider's name
+            document.getElementById('modalUserName').textContent = provider.full_name;
+
+            // Populate the modal body with all service provider details
             document.getElementById('modalUserDetails').innerHTML = `
-                <p><strong>Latitude:</strong> ${user.latitude}</p>
-                <p><strong>Longitude:</strong> ${user.longitude}</p>
-                <p>Additional details about the user go here...</p>
-            `;
+        <p><strong>ID:</strong> ${provider.id}</p>
+        <p><strong>User ID:</strong> ${provider.user_id}</p>
+        <p><strong>Full Name:</strong> ${provider.full_name}</p>
+        <p><strong>Service Type:</strong> ${provider.service_type}</p>
+        <p><strong>Service Description:</strong> ${provider.service_description || 'N/A'}</p>
+        <p><strong>Service Location:</strong> ${provider.service_location}</p>
+        <p><strong>Phone Number:</strong> ${provider.phone_number}</p>
+        <p><strong>Starting Price:</strong> $${provider.starting_price || 'N/A'}</p>
+        <p><strong>Per Hour Charge:</strong> $${provider.per_hour_charge || 'N/A'}</p>
+        <p><strong>Is Per Hour:</strong> ${provider.is_per_hour ? 'Yes' : 'No'}</p>
+        <p><strong>Created At:</strong> ${provider.created_at}</p>
+        <p><strong>Updated At:</strong> ${provider.updated_at}</p>
+    `;
+
+            // Show the modal
             userModal.classList.remove('hidden');
         };
+
 
         // Show drawer
         const showDrawer = (user) => {
@@ -150,11 +190,28 @@
 
         // Add markers for logged-in users
         loggedInUsers.forEach(user => {
+            // Check if user has latitude and longitude directly
             if (user.latitude && user.longitude) {
                 L.marker([user.latitude, user.longitude])
                     .addTo(map)
-                    .bindTooltip(user.name, { permanent: true, direction: 'top', offset: [0, -10] })
-                    .on('click', () => showModal(user));
+                    .bindTooltip(user.name || user.full_name, { // Ensure tooltip works with name or full_name
+                        permanent: true,
+                        direction: 'top',
+                        offset: [0, -10]
+                    })
+                    .on('click', () => showModal(user)); // Pass user details to showModal function
+            }
+            // Check if the user has a service_provider relationship with latitude and longitude
+            else if (user.service_provider && user.service_provider.latitude && user.service_provider.longitude) {
+                const provider = user.service_provider;
+                L.marker([provider.latitude, provider.longitude])
+                    .addTo(map)
+                    .bindTooltip(provider.full_name, {
+                        permanent: true,
+                        direction: 'top',
+                        offset: [0, -10]
+                    })
+                    .on('click', () => showModal(user)); // Pass user details to showModal function
             }
         });
     </script>

@@ -9,15 +9,27 @@ class MapController extends Controller
 {
     public function showMap()
     {
-        // Fetch sessions where the user is authenticated
+        $user = auth()->user();
+
+        // Fetch active sessions excluding the current user
         $activeSessions = DB::table('sessions')
-            ->whereNotNull('user_id') // Only sessions with authenticated users
-            ->where('last_activity', '>=', now()->subMinutes(config('session.lifetime'))->timestamp) // Active within session lifetime
+            ->whereNotNull('user_id')
+            ->where('user_id', '!=', $user->id)
+            ->where('last_activity', '>=', now()->subMinutes(config('session.lifetime'))->timestamp)
             ->get();
-    
-        // Get the users corresponding to the active sessions
-        $loggedInUsers = User::whereIn('id', $activeSessions->pluck('user_id'))->get();
-    
-        return view('map', compact('loggedInUsers'));
+
+        // Fetch users based on role and active session
+        $loggedInUsers = User::whereIn('id', $activeSessions->pluck('user_id'))
+            ->when($user->role === 'consumer', function ($query) {
+                $query->where('role', 'service_provider');
+            })
+            ->when($user->role === 'service_provider', function ($query) {
+                $query->where('role', 'consumer');
+            })
+            ->with('serviceProvider') // Eager load service provider details
+            ->get();
+
+        return view('map', ['loggedInUsers' => $loggedInUsers, 'user' => $user]);
     }
+
 }

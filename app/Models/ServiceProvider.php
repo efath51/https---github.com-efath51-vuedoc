@@ -22,13 +22,15 @@ class ServiceProvider extends Model
         'service_description',
         'service_location',
         'phone_number',
-        // ... other service provider-specific fields ...
+        'starting_price',
+        'per_hour_charge',
+        'is_per_hour',
     ];
 
     /**
      * Get the user that owns the service provider.
      */
-//    public function user():BelongsTo
+    //    public function user():BelongsTo
 //    {
 //        return $this->belongsTo(User::class);
 //    }

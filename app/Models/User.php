@@ -74,8 +74,10 @@ class User extends Authenticatable
     /**
      * Get the service provider associated with the user.
      */
+ 
+
     public function serviceProvider()
-    {
-        return $this->hasOne(ServiceProvider::class);
-    }
+{
+    return $this->hasOne(ServiceProvider::class, 'user_id', 'id');
+}
 }

@@ -47,7 +47,10 @@ class ProfileController extends Controller
                 'service_type',
                 'service_description',
                 'service_location',
-                'phone_number'
+                'phone_number',
+                'starting_price',
+                'per_hour_charge',
+                'is_per_hour',
             ]));
         }
 

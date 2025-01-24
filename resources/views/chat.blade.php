@@ -1,109 +1,99 @@
 <x-app-layout>
-    <div class="flex h-auto items-start justify-start bg-gray-800">
+    <div class="flex h-auto items-start justify-start bg-gray-100">
 
-        {{-- selected user --}}
-        <div class="w-1/2" id="selected_user_div">
-
-            {{-- user details --}}
-            <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-md">
-                <h5 class="mb-4 text-center text-lg font-semibold text-gray-800">Service Details</h5>
-                <ul class="space-y-2 text-gray-700">
+        {{-- Selected User --}}
+        <div class="w-1/2 px-6" id="selected_user_div">
+            {{-- User Details --}}
+            <div class="rounded-xl border border-gray-300 bg-white p-6 shadow-lg">
+                <h5 class="mb-4 text-center text-xl font-semibold text-gray-900">Service Details</h5>
+                <ul class="space-y-3 text-gray-700">
                     <li>
-                        <span class="font-normal">Name: <strong id="user_name"></strong></span>
+                        <span class="font-medium">Name:</span> <strong id="user_name">N/A</strong>
                     </li>
                     <li>
-                        <span class="font-normal">Service Type:<strong id="user_service_type"></strong></span>
+                        <span class="font-medium">Service Type:</span> <strong id="user_service_type">N/A</strong>
                     </li>
                     <li>
-                        <span class="font-normal">Location:<strong id="user_location"></strong></span>
+                        <span class="font-medium">Location:</span> <strong id="user_location">N/A</strong>
                     </li>
                     <li>
-                        <span class="font-normal">Phone:<strong id="user_phone"></strong></span>
+                        <span class="font-medium">Phone:</span> <strong id="user_phone">N/A</strong>
                     </li>
                     <li>
-                        <span class="font-normal">Rating:</span>
-                        4.8 / 5
+                        <span class="font-medium">Rating:</span> 4.8 / 5
                     </li>
                     <li>
-                        <span class="font-normal">Pricing:</span>
-                        $50 - $100 per hour
+                        <span class="font-medium">Pricing:</span> $50 - $100 per hour
                     </li>
                     <li>
-                        <span class="font-normal">Total Services Done:</span>
-                        152
+                        <span class="font-medium">Total Services Done:</span> 152
                     </li>
                 </ul>
             </div>
 
-            <!-- Chat Section -->
-            <div class="mt-3 h-full rounded-lg bg-gray-700 shadow-lg" id="selected_user_chat_box">
-                <!-- Chat Body -->
-                <div class="h-96 space-y-4 overflow-y-auto p-4" id="chat_box">
-                    <!-- Received Message (Left) -->
-                    <div class="flex items-start space-x-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-500">
-                            <i class="fas fa-user text-white"></i>
+            {{-- Chat Section --}}
+            <div class="mt-6 h-full rounded-xl border border-gray-300 bg-white shadow-lg" id="selected_user_chat_box">
+                <div class="h-96 space-y-4 overflow-y-auto p-6" id="chat_box">
+                    <!-- Default Message (Example) -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white">
+                            <i class="fas fa-user"></i>
                         </div>
-                        <div class="max-w-xs rounded-lg bg-gray-600 px-4 py-2 text-white">
+                        <div class="max-w-xs rounded-lg bg-gray-100 px-4 py-2 text-gray-800">
                             <p>Hello! How can I assist?</p>
                         </div>
                     </div>
-                    <!-- Send Message (Right) -->
-                    <div class="flex items-start justify-end space-x-3">
+                    <div class="flex items-start justify-end space-x-4">
                         <div class="max-w-xs rounded-lg bg-blue-500 px-4 py-2 text-white">
-
                             <p>I need my service.</p>
                         </div>
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-500">
-                            <i class="fas fa-user text-white"></i>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white">
+                            <i class="fas fa-user"></i>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- Chat Input Section -->
-                <div class="border-t border-gray-500 bg-gray-600 p-4">
-
-                    <div class="flex items-center space-x-2">
+                {{-- Chat Input Section --}}
+                <div class="border-t border-gray-200 bg-gray-100 p-4">
+                    <div class="flex items-center space-x-4">
                         <div class="flex-1">
-                            <x-input-label for="message" :value="__('Message')" />
-                            <x-text-input id="message" name="message" type="text" class="mt-1 block w-full"
+                            <x-text-input id="message" name="message" type="text" class="w-full rounded-md"
                                 placeholder="Type your message here..." required />
-                            <x-input-error class="mt-2" :messages="$errors->get('message')" />
                         </div>
                         <button type="button" onclick="SendMessage()"
-                            class="rounded-lg bg-blue-500 px-4 py-2 text-white hover:bg-blue-600">
+                            class="rounded-md bg-blue-500 px-6 py-2 text-white hover:bg-blue-600">
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
-
                 </div>
             </div>
         </div>
 
-        {{-- user select --}}
-        <div class="relative ms-4 mt-6 overflow-x-auto">
-            <table class="w-full table-auto rounded-lg bg-white text-left text-sm text-gray-500 shadow-lg"
-                id="user_table">
-                <thead class="bg-gray-50 uppercase text-gray-700">
-                    <tr>
-                        <th scope="col" class="px-6 py-3">Name</th>
-                        <th scope="col" class="px-6 py-3">ID</th>
-                        <th scope="col" class="px-6 py-3">Phone</th>
-                        <th scope="col" class="px-6 py-3">Role</th>
-                        <th scope="col" class="px-6 py-3">Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="tbody">
-
-                </tbody>
-            </table>
+        {{-- User Select --}}
+        <div class="w-1/2 px-6">
+            <div class="relative mt-6 overflow-x-auto">
+                <table class="w-full table-auto rounded-lg bg-white text-sm text-gray-700 shadow-md" id="user_table">
+                    <thead class="bg-gray-50 text-gray-600">
+                        <tr>
+                            <th scope="col" class="px-6 py-4">Name</th>
+                            <th scope="col" class="px-6 py-4">ID</th>
+                            <th scope="col" class="px-6 py-4">Phone</th>
+                            <th scope="col" class="px-6 py-4">Role</th>
+                            <th scope="col" class="px-6 py-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody">
+                        <!-- Table Rows Will Be Dynamically Loaded -->
+                    </tbody>
+                </table>
+            </div>
         </div>
-
-        @include('bottom-nav')
-
     </div>
+
+    @include('bottom-nav')
+
 </x-app-layout>
+
 
 <script>
     LoadUserList();
