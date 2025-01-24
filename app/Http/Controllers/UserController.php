@@ -19,4 +19,15 @@ class UserController extends Controller
         $data=ServiceProvider::where('user_id',$request->id)->with('user')->first();
         return $data;
     }
+
+
+    public function updateLocation(Request $request)
+    {
+        $user = auth()->user(); 
+        $user->latitude = $request->input('latitude');
+        $user->longitude = $request->input('longitude');
+        $user->save();
+
+        return response()->json(['message' => 'Location updated successfully']);
+    }
 }

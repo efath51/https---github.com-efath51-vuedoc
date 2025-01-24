@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/service-provider-list', [UserController::class,'ServiceProviderList']);
     Route::get('/service-provider-by-id/{id}', [UserController::class,'ServiceProviderByID']);
 
-
+    Route::post('/update-location', [UserController::class, 'updateLocation']);
 
 });
 
